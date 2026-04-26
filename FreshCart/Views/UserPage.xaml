@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FreshCart.ViewModels"
+             x:Class="FreshCart.Views.UserPage"
+             Title="Products">
+
+    <ContentPage.BindingContext>
+        <viewmodels:UserViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10" Margin="0,0,0,10">
+            <Button Text="Cart" Command="{Binding GoToCartCommand}" HeightRequest="40"/>
+            <Button Text="Status" Command="{Binding GoToStatusCommand}" HeightRequest="40"/>
+            <Button Text="Logout" Command="{Binding LogoutCommand}" HeightRequest="40"/>
+            <Label Text="{Binding CartItemCount, StringFormat='Cart: {0}'}" VerticalOptions="Center" FontAttributes="Bold"/>
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" CornerRadius="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding Price, StringFormat='₱{0:F2}'}" FontSize="16"/>
+                                <Label Text="{Binding StockQuantity, StringFormat='Stock: {0}'}" FontSize="12"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Add to Cart"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:UserViewModel}}, Path=AddToCartCommand}"
+                                    CommandParameter="{Binding .}"
+                                    HeightRequest="40" VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

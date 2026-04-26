@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FreshCart.ViewModels"
+             x:Class="FreshCart.Views.LoginPage"
+             Title="FreshCart Login">
+
+    <ContentPage.BindingContext>
+        <viewmodels:LoginViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="FreshCart" FontSize="36" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Text="E-Grocery System" FontSize="18" HorizontalOptions="Center" Margin="0,0,0,30"/>
+
+            <Frame Padding="20" CornerRadius="10">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Username" FontSize="16"/>
+                    <Entry Text="{Binding Username}" Placeholder="Enter username"/>
+
+                    <Label Text="Password" FontSize="16"/>
+                    <Entry Text="{Binding Password}" Placeholder="Enter password" IsPassword="True"/>
+
+                    <Label Text="{Binding ErrorMessage}" TextColor="Red" HorizontalOptions="Center"/>
+
+                    <Button Text="Login" Command="{Binding LoginCommand}" HeightRequest="50" CornerRadius="25"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Demo: user/user123 | staff/staff123" FontSize="14" HorizontalOptions="Center" Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

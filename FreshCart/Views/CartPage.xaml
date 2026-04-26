@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FreshCart.ViewModels"
+             x:Class="FreshCart.Views.CartPage"
+             Title="Shopping Cart">
+
+    <ContentPage.BindingContext>
+        <viewmodels:CartViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
+            <Label Grid.Column="0" Text="Shopping Cart" FontSize="24" FontAttributes="Bold"/>
+            <Label Grid.Column="1" Text="{Binding TotalItems, StringFormat='Items: {0}'}" VerticalOptions="Center" Margin="0,0,10,0"/>
+            <Button Grid.Column="2" Text="Back" Command="{Binding GoBackCommand}" HeightRequest="40"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding CartItems}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" CornerRadius="10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Product.Name}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding TotalPrice, StringFormat='₱{0:F2}'}" FontSize="16"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Quantity, StringFormat='x{0}'}" FontSize="16" VerticalOptions="Center"/>
+                            <Button Grid.Column="2" Text="Remove"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CartViewModel}}, Path=RemoveItemCommand}"
+                                    CommandParameter="{Binding .}"
+                                    HeightRequest="40" VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Frame Grid.Row="2" Margin="5" Padding="15" CornerRadius="10">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+                <Label Grid.Row="0" Grid.Column="0" Text="Total:" FontSize="20" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding TotalAmount, StringFormat='₱{0:F2}'}" FontSize="20" FontAttributes="Bold"/>
+                <Button Grid.Row="1" Grid.ColumnSpan="2" Text="Purchase" Command="{Binding PurchaseCommand}" HeightRequest="50" CornerRadius="25"/>
+            </Grid>
+        </Frame>
+
+    </Grid>
+</ContentPage>

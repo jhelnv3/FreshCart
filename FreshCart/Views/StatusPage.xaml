@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:FreshCart.ViewModels"
+             x:Class="FreshCart.Views.StatusPage"
+             Title="Order Status">
+
+    <ContentPage.BindingContext>
+        <viewmodels:StatusViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+            <Label Grid.Column="0" Text="Order Status" FontSize="24" FontAttributes="Bold"/>
+            <Button Grid.Column="1" Text="Logout" Command="{Binding LogoutCommand}" HeightRequest="40"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Orders}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="15" CornerRadius="10">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding OrderNumber}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="{Binding Status}" FontAttributes="Bold"/>
+                            </Grid>
+                            <Label Text="{Binding TotalAmount, StringFormat='Total: ₱{0:F2}'}" FontSize="16"/>
+                            <Label Text="{Binding PaymentMethod, StringFormat='Payment: {0}'}" FontSize="14"/>
+                            <Label Text="{Binding OrderDate, StringFormat='Date: {0:MMM dd, yyyy}'}" FontSize="12"/>
+
+                            <Label Text="Items:" FontAttributes="Bold"/>
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="3">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Product.Name, StringFormat='• {0}'}" FontSize="14"/>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
