@@ -1,1 +1,4 @@
 For IT-ELECT2 .NET MAUI
+
+UNFINISHED 
+MIDTERM Requirement
